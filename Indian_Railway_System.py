@@ -48,9 +48,97 @@ seat_number = [1,2,3,4,5]
 
 # print(f"\nIs passenger senior citizen?{is_senior}")
 
-#logical operator
-has_ticket= True
-has_id_proof= True
-can_board = has_ticket and has_id_proof
+# #logical operator
+# has_ticket= True
+# has_id_proof= True
+# can_board = has_ticket and has_id_proof
 
-print(f"can board train?: {can_board}")
+# print(f"can board train?: {can_board}")
+
+# # age base pricing
+# age=int(input("enter passenger age:"))
+# if age < 5:
+#     price=0
+#     category="Infant (free)"
+# elif age < 12:
+#     price= 750
+#     category="Child(50% discount)"
+# elif age >= 60:
+#     price=1200
+#     category="Seniors citizen (20% discount)"
+# else:
+#     price = 1500
+#     category="Adult"
+
+# print(f"category:{category}")
+    
+# print(f"Ticket price:₹{price}")
+
+
+#for loop - display available trains
+
+# trains=[
+# {"name":"Radhani Express",
+#  "number":12310,
+#  "destiantion":"New Delhi"},
+#  {"name":"Diva Passenger",
+#  "number":22303,
+#  "destiantion":"Sawantwadi"},
+#  {"name":"Tutari Express",
+#  "number":45033,
+#  "destiantion":"Karnatak"}
+# ]
+
+# print("Available trains: ")
+# for train in trains:
+#     print(f"{train['number']}-{train['name']} to {train['destiantion']}")
+
+
+
+#While loop -booking system menu
+# print("\n== Booking Menu ===")
+# choice=0
+# while choice != 3:
+#     print ("1. Book Ticket")
+#     print ("2. Check status")
+#     print ("3. Exit")
+#     choice = int(input("Enter your choice:"))
+
+#     if choice == 1:
+#         print("Booking ticket......")
+#     elif choice == 2:
+#         print("checking status")
+#     elif choice == 3:
+#         print("Thankyou for using Indian Railway!")
+#     else:
+#         print("Invalid choice!")    
+
+
+
+# def calculate_ticket_print(distance,class_type):
+#     base_rate=0.5
+#     if class_type=="sleeper":
+#        multipler=1.0
+#     elif class_type=="ac 3 tier":
+#         multipler=1.5
+#     elif class_type=="ac 2 tier":
+#         multipler=2.0
+#     elif class_type=="ac 1st class":
+#         multipler=3.0
+#     else:
+#         multipler=1.0
+#     price=distance * base_rate * multipler
+
+#     return round(price,2)
+
+# distance=500
+# class_type="ac 2 tier"
+# price=calculate_ticket_print(distance,class_type)
+
+# print(f"price for {distance}km in {class_type}:₹{price}")
+
+
+
+
+
+
