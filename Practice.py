@@ -150,28 +150,28 @@ great("Disha")
 
 
 # 2. Function without parameter
-def welcome():
-    print("Welcome to the Professional Course!")
-    print("Let's learn Data Science!")
+# def welcome():
+#     print("Welcome to the Professional Course!")
+#     print("Let's learn Data Science!")
 
 
-welcome()
+# welcome()
 
 
-# 3. Age verification
-def age_verification():
-    age = int(input("Enter your age: "))
+# # 3. Age verification
+# def age_verification():
+#     age = int(input("Enter your age: "))
 
-    if age >= 18:
-        print("Application for the license!")
-    else:
-        print("Try again next time.")
-
-
-age_verification()
+#     if age >= 18:
+#         print("Application for the license!")
+#     else:
+#         print("Try again next time.")
 
 
-# 4. Login system using while loop
+# age_verification()
+
+
+# # 4. Login system using while loop
 def login(user_name):
     password = input("Enter your password: ")
 
@@ -183,6 +183,9 @@ def login(user_name):
 
 
 login("Murti")
+
+
+
 
 
 

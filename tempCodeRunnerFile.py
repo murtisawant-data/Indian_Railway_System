@@ -1,41 +1,36 @@
-def great(name):
-    print(f"Hello! {name}! How are you?")
 
 
-great("Disha")
+# class Trains:
+#     def __init__(self, train_number, name, source, destination, total_seats):
+#         self.train_number = train_number
+#         self.name = name
+#         self.source = source
+#         self.destination = destination
+#         self.total_seats = total_seats
+#         self.available_seats = total_seats
+
+#     def display_info(self):
+#         print(f"{self.train_number} - {self.name}")
+#         print(f"Route: {self.source} to {self.destination}")
+#         print(f"Available seats: {self.available_seats}/{self.total_seats}")
+
+#     def book_seats(self):
+#         if self.available_seats > 0:
+#             self.available_seats -= 1
+#             return True
+#         return False
 
 
-# 2. Function without parameter
-def welcome():
-    print("Welcome to the Professional Course!")
-    print("Let's learn Data Science!")
+# train1 = Trains(12301, "Rajdhani Express", "Howrah", "New Delhi", 500)
+# train2 = Trains(12211, "Shatabdi Express", "Chennai", "Bangalore", 400)
 
+# print("== Train Information ==")
+# train1.display_info()
+# print()
+# train2.display_info()
 
-welcome()
+# print("\n== Booking Tickets ==")
 
-
-# 3. Age verification
-def age_verification():
-    age = int(input("Enter your age: "))
-
-    if age >= 18:
-        print("Application for the license!")
-    else:
-        print("Try again next time.")
-
-
-age_verification()
-
-
-# 4. Login system using while loop
-def login(user_name):
-    password = input("Enter your password: ")
-
-    while password != "murti152004":
-        print("Wrong password!")
-        password = input("Enter your password again: ")
-
-    print(f"Hello! {user_name}")
-
-
-login("Veena")
+# if train1.book_seats():
+#     print("Seat booked successfully in Rajdhani Express!")
+#     train1.display_info()
