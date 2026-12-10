@@ -382,31 +382,138 @@ seat_number = [1,2,3,4,5]
 
 
 
-class ticket:
-    def __init__(self,pnr,passenger_name):
-        self.pnr=pnr
-        self.passenger_name=passenger_name
+# class ticket:
+#     def __init__(self,pnr,passenger_name):
+#         self.pnr=pnr
+#         self.passenger_name=passenger_name
 
-    def __str__(self):
-        return f"ticket(pnr:{self.pnr},passenger:{self.passenger_name})"
+#     def __str__(self):
+#         return f"ticket(pnr:{self.pnr},passenger:{self.passenger_name})"
 
     
-    def __repr__(self):
-        return f"ticket(pnr:{self.pnr},passenger:{self.passenger_name})"
+#     def __repr__(self):
+#         return f"ticket(pnr:{self.pnr},passenger:{self.passenger_name})"
 
-    def __eq__(self, other):
-        if isinstance(other,ticket):
-            return self.pnr==other.pnr
+#     def __eq__(self, other):
+#         if isinstance(other,ticket):
+#             return self.pnr==other.pnr
+#         return False
+
+# print("==ticket magic methods==")    
+
+# ticket1=ticket("1234567890","murti sawant")
+# ticket2=ticket("1234567896","manthan sawant")
+# ticket3=ticket("1234567855","mamata sawant")
+
+
+# print(f"user-friendly:{ticket1}")
+# print(f"developer-friendly:{repr(ticket)}")
+# print(f"ticket1==ticket2:{ticket1==ticket2}")
+# print(f"ticket1==ticket3:{ticket1==ticket3}")
+
+
+
+#train schedule mamnagement
+# train_schedule=[]
+
+# train_schedule.append({
+#     "number":123456,
+#     "name":"rajdhani express",
+#     "depature":"14:00",
+#     "arrival":"10.30",
+#     "duration":"20h 30m"
+# })
+
+
+# train_schedule.append({
+#     "number":234798,
+#     "name":"tjas express",
+#     "depature":"11:00",
+#     "arrival":"11.30",
+#     "duration":"25hh 30m"
+# })
+
+
+
+   
+# train_schedule.append({
+#     "number":97864,
+#     "name":"diva express",
+#     "depature":"07:00",
+#     "arrival":"11.30",
+#     "duration":"4h 30m"
+# })
+
+# # #list
+# print("train schedule")
+# print(f"total trains: {len(train_schedule)}")
+
+# first_train =train_schedule[0]
+# print(f"first train:{first_train}")
+
+# morning_trains= train_schedule[:1]
+# print(f"morning train: {[t['name'] for t in morning_trains]}")
+
+# print(morning_trains)
+
+
+
+def safe_file_read(filename):
+    try:
+        with open(filename,'r') as file:
+            return file.read()
+    except FileNotFoundError:
+        print (f"eroor:file'{filename}'not found!")  
+        return None
+    except PermissionError:
+        print(f"error: no permission to read{filename}") 
+        return None
+    except Exception as e:
+        print(f"error:error reading file{e}") 
+        return None
+
+    
+def safe_file_write(filename,content):
+    try:
+        with open(filename,'w') as file:
+            file.write(content)
+   
+        print (f"succcessfully wrote to {filename}")
+        return True
+    except PermissionError:
+        print(f" no permission to write{filename}") 
+        return False
+    except Exception as e:
+        print(f"error:error writing file{e}") 
         return False
 
-print("==ticket magic methods==")    
-
-ticket1=ticket("1234567890","murti sawant")
-ticket2=ticket("1234567896","manthan sawant")
-ticket3=ticket("1234567855","mamata sawant")
 
 
-print(f"user-friendly:{ticket1}")
-print(f"developer-friendly:{repr(ticket)}")
-print(f"ticket1==ticket2:{ticket1==ticket2}")
-print(f"ticket1==ticket3:{ticket1==ticket3}")
+def backup_file(filename):
+    try:
+        if filename:
+            backup_name= f"{filename}.backup."
+            with open(filename,'r')as original:
+                content = original.read()
+            with open(backup_name,'w'):
+                backup_name.write(content)
+            print(f"backup created:{backup_name}")
+            return True
+        else:
+            print(f"file: '{filename}'do not exist!")
+    except Exception as e:        
+            print(f"error:error creating backup {e}")
+            return False        
+
+
+print("==safe file operation==")
+
+content=safe_file_read("example.txt")
+
+safe_file_write("data.txt","sample booking data")
+
+backup_file("data.txt")
+content=safe_file_read("data.txt")
+
+if content:
+    print(f"file content: {content}")
